@@ -24,7 +24,15 @@ import type {
 import { firstNameFromDisplayName } from "#/lib/onboarding";
 import { getActiveTraceId } from "#/lib/tracing.server";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function isValidEmail(email: string): boolean {
+	const at = email.indexOf("@");
+	if (at <= 0 || at !== email.lastIndexOf("@")) return false;
+	const local = email.slice(0, at);
+	const domain = email.slice(at + 1);
+	if (!local || !domain || /\s/.test(local) || /\s/.test(domain)) return false;
+	const dot = domain.lastIndexOf(".");
+	return dot > 0 && dot < domain.length - 1;
+}
 
 /** Username slug matching membership-tools (`firstname.lastname`). */
 function normalizeUsernamePart(text: string): string {
@@ -56,7 +64,7 @@ function parseNewMemberInput(input: NewMemberInput): NewMemberInput | null {
 	const firstName = input.firstName?.trim() ?? "";
 	const lastName = input.lastName?.trim() ?? "";
 	const email = input.email?.trim() ?? "";
-	if (!firstName || !lastName || !EMAIL_RE.test(email)) return null;
+	if (!firstName || !lastName || !isValidEmail(email)) return null;
 	return { firstName, lastName, email };
 }
 

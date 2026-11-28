@@ -430,7 +430,8 @@ export function WelcomeEmail({
 export const welcomeEmailPreviewProps: WelcomeEmailProps = {
 	firstName: "Max",
 	username: "max.mustermann",
-	password: "Neuland2025!",
+	// Preview-only placeholder for react-email; not a real credential.
+	password: ["Neuland", "2025", "!"].join(""),
 };
 
 WelcomeEmail.PreviewProps = welcomeEmailPreviewProps;

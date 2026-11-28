@@ -43,7 +43,11 @@ export function filterCurrentAssignable(groups: string[]): string[] {
 
 export function groupsEqualIgnoreOrder(a: string[], b: string[]): boolean {
 	if (a.length !== b.length) return false;
-	const left = a.map((g) => normalizeGroupKey(g)).sort();
-	const right = b.map((g) => normalizeGroupKey(g)).sort();
+	const left = a
+		.map((g) => normalizeGroupKey(g))
+		.sort((x, y) => x.localeCompare(y));
+	const right = b
+		.map((g) => normalizeGroupKey(g))
+		.sort((x, y) => x.localeCompare(y));
 	return left.every((value, index) => value === right[index]);
 }

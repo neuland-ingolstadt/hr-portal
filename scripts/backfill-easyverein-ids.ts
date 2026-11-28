@@ -85,7 +85,11 @@ function normalizeName(text: string): string {
 function nameKey(text: string): string {
 	const normalized = normalizeName(text);
 	if (!normalized) return "";
-	return normalized.split(" ").filter(Boolean).sort().join(" ");
+	return normalized
+		.split(" ")
+		.filter(Boolean)
+		.sort((a, b) => a.localeCompare(b))
+		.join(" ");
 }
 
 function easyVereinIdFromAttributes(
