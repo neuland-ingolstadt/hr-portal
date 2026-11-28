@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { randomInt } from "node:crypto";
 import { OnboardingContactAssignedEmail } from "#/emails/onboarding-contact-assigned";
 import { WelcomeEmail } from "#/emails/welcome";
 import {
@@ -51,11 +51,9 @@ function normalizeUsernamePart(text: string): string {
 function generatePassword(length = 16): string {
 	const chars =
 		"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-	const bytes = randomBytes(length);
 	let out = "";
 	for (let i = 0; i < length; i++) {
-		const byte = bytes[i] ?? 0;
-		out += chars[byte % chars.length] ?? "x";
+		out += chars[randomInt(chars.length)] ?? "x";
 	}
 	return out;
 }
