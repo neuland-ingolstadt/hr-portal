@@ -48,14 +48,43 @@ function normalizeUsernamePart(text: string): string {
 		.replace(/ +/g, ".");
 }
 
+/**
+ * Generate a password that satisfies Authentik `password-complexity`:
+ * min 12 chars, ≥2 lower, ≥2 upper, ≥2 digits, ≥2 symbols from the
+ * policy charset. Length defaults to 16.
+ */
 function generatePassword(length = 16): string {
-	const chars =
-		"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-	let out = "";
-	for (let i = 0; i < length; i++) {
-		out += chars[randomInt(chars.length)] ?? "x";
+	const lower = "abcdefghijklmnopqrstuvwxyz";
+	const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+	const digits = "0123456789";
+	// Keep in sync with Authentik policy `password-complexity` symbol_charset
+	const symbols = "!#$%&()*+,-./:;<=>?@[]^_{|}~";
+	const all = lower + upper + digits + symbols;
+	const minLen = Math.max(length, 12);
+
+	const pick = (alphabet: string) => alphabet[randomInt(alphabet.length)] ?? "x";
+
+	const chars: string[] = [
+		pick(lower),
+		pick(lower),
+		pick(upper),
+		pick(upper),
+		pick(digits),
+		pick(digits),
+		pick(symbols),
+		pick(symbols),
+	];
+	while (chars.length < minLen) {
+		chars.push(pick(all));
 	}
-	return out;
+	// Fisher–Yates shuffle
+	for (let i = chars.length - 1; i > 0; i--) {
+		const j = randomInt(i + 1);
+		const tmp = chars[i]!;
+		chars[i] = chars[j]!;
+		chars[j] = tmp;
+	}
+	return chars.join("");
 }
 
 function parseNewMemberInput(input: NewMemberInput): NewMemberInput | null {
