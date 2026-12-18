@@ -10,10 +10,7 @@ export type NewMemberInput = {
 
 /** Failure stage for structured logs / failed-accept audit (no PII). */
 export type CreateMemberStage =
-	| "lookup"
-	| "create_user"
-	| "set_password"
-	| "email";
+	"lookup" | "create_user" | "set_password" | "email";
 
 export type CreateMemberResult =
 	| { success: true; username: string; emailSent: boolean }

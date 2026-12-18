@@ -81,9 +81,11 @@ function generatePassword(length = 16): string {
 	// Fisher–Yates shuffle
 	for (let i = chars.length - 1; i > 0; i--) {
 		const j = randomInt(i + 1);
-		const tmp = chars[i]!;
-		chars[i] = chars[j]!;
-		chars[j] = tmp;
+		const a = chars[i];
+		const b = chars[j];
+		if (a === undefined || b === undefined) continue;
+		chars[i] = b;
+		chars[j] = a;
 	}
 	return chars.join("");
 }
