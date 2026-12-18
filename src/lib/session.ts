@@ -1,8 +1,5 @@
-import {
-	clearSession,
-	getSession,
-	updateSession,
-} from "@tanstack/react-start/server";
+import { getCookie, setCookie } from "@tanstack/react-start/server";
+import { getIronSession } from "iron-session";
 import type { SessionUser } from "#/lib/auth";
 import { assertSessionSecret } from "#/lib/config";
 
@@ -17,31 +14,45 @@ export type AppSessionData = {
 	};
 };
 
-function sessionConfig() {
+const SESSION_TTL_SECONDS = 60 * 60 * 8; // 8 hours
+
+function sessionOptions() {
 	return {
-		name: "neuland-hr-session",
+		cookieName: "neuland-hr-session",
 		password: assertSessionSecret(),
-		cookie: {
+		ttl: SESSION_TTL_SECONDS,
+		cookieOptions: {
 			httpOnly: true,
 			secure: process.env.NODE_ENV === "production",
 			sameSite: "lax" as const,
-			maxAge: 60 * 60 * 8, // 8 hours
 			path: "/",
+			maxAge: SESSION_TTL_SECONDS,
 		},
 	};
 }
 
 export async function getAppSession() {
-	const config = sessionConfig();
-	const session = await getSession<AppSessionData>(config);
+	const session = await getIronSession<AppSessionData>(
+		{ read: getCookie, write: setCookie },
+		sessionOptions(),
+	);
 
 	return {
-		data: session.data as AppSessionData,
+		get data(): AppSessionData {
+			return {
+				user: session.user,
+				idToken: session.idToken,
+				oauth: session.oauth,
+			};
+		},
 		async update(data: Partial<AppSessionData>) {
-			await updateSession<AppSessionData>(config, data);
+			if ("user" in data) session.user = data.user;
+			if ("idToken" in data) session.idToken = data.idToken;
+			if ("oauth" in data) session.oauth = data.oauth;
+			await session.save();
 		},
 		async clear() {
-			await clearSession(config);
+			session.destroy();
 		},
 	};
 }
