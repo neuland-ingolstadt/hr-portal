@@ -3,77 +3,77 @@ import type { CreateMemberError, CreateMemberStage } from "#/lib/onboarding";
 export type AcceptApplicationStage = CreateMemberStage | "easyverein_accept";
 
 export type PendingApplication = {
-	id: number;
-	firstName: string;
-	lastName: string;
-	email: string;
-	displayName: string;
-	applicationDate: string | null;
+  id: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  displayName: string;
+  applicationDate: string | null;
 };
 
 export type ApplicationsResult = {
-	applications: PendingApplication[];
+  applications: PendingApplication[];
 };
 
 /** Dashboard badge - no application payloads. */
 export type PendingApplicationCountResult = {
-	count: number | null;
-	source: "easyverein" | "unavailable";
+  count: number | null;
+  source: "easyverein" | "unavailable";
 };
 
 export type AcceptApplicationInput = {
-	memberId: number;
+  memberId: number;
 };
 
 export type SepaMandateStatus =
-	| "set"
-	| "already_set"
-	| "skipped_no_iban"
-	| "skipped_no_contact"
-	| "failed"
-	| null;
+  | "set"
+  | "already_set"
+  | "skipped_no_iban"
+  | "skipped_no_contact"
+  | "failed"
+  | null;
 
 export type AcceptApplicationError =
-	| CreateMemberError
-	| "easyverein_api_missing"
-	| "easyverein_not_found"
-	| "easyverein_not_pending"
-	| "easyverein_accept_failed";
+  | CreateMemberError
+  | "easyverein_api_missing"
+  | "easyverein_not_found"
+  | "easyverein_not_pending"
+  | "easyverein_accept_failed";
 
 export type AcceptApplicationResult =
-	| {
-			success: true;
-			username: string;
-			emailSent: boolean;
-			easyVereinAccepted: true;
-			sepaMandate: SepaMandateStatus;
-	  }
-	| {
-			success: false;
-			error: AcceptApplicationError;
-			/** Set when Authentik succeeded but EasyVerein accept failed. */
-			username?: string;
-			emailSent?: boolean;
-			easyVereinAccepted?: boolean;
-			sepaMandate?: SepaMandateStatus;
-			/** Where the flow stopped (logs / failed-accept audit). */
-			stage?: AcceptApplicationStage;
-	  };
+  | {
+      success: true;
+      username: string;
+      emailSent: boolean;
+      easyVereinAccepted: true;
+      sepaMandate: SepaMandateStatus;
+    }
+  | {
+      success: false;
+      error: AcceptApplicationError;
+      /** Set when Authentik succeeded but EasyVerein accept failed. */
+      username?: string;
+      emailSent?: boolean;
+      easyVereinAccepted?: boolean;
+      sepaMandate?: SepaMandateStatus;
+      /** Where the flow stopped (logs / failed-accept audit). */
+      stage?: AcceptApplicationStage;
+    };
 
 /** UI step index for the accept progress list (0 account … 3 SEPA). */
 export function acceptStageToStepIndex(
-	stage: AcceptApplicationStage | undefined,
+  stage: AcceptApplicationStage | undefined,
 ): number {
-	switch (stage) {
-		case "lookup":
-		case "create_user":
-		case "set_password":
-			return 0;
-		case "email":
-			return 1;
-		case "easyverein_accept":
-			return 2;
-		default:
-			return 0;
-	}
+  switch (stage) {
+    case "lookup":
+    case "create_user":
+    case "set_password":
+      return 0;
+    case "email":
+      return 1;
+    case "easyverein_accept":
+      return 2;
+    default:
+      return 0;
+  }
 }

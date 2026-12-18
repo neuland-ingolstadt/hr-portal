@@ -11,13 +11,13 @@
 import { createMiddleware } from "@tanstack/react-start";
 
 export const tracingMiddleware = createMiddleware({
-	type: "function",
+  type: "function",
 }).server(async ({ next, method, serverFnMeta }) => {
-	const { runTracedServerFn } = await import("#/lib/tracing.server");
-	return runTracedServerFn({
-		next,
-		method,
-		serverFnId: serverFnMeta.id,
-		serverFnName: serverFnMeta.name,
-	});
+  const { runTracedServerFn } = await import("#/lib/tracing.server");
+  return runTracedServerFn({
+    next,
+    method,
+    serverFnId: serverFnMeta.id,
+    serverFnName: serverFnMeta.name,
+  });
 });

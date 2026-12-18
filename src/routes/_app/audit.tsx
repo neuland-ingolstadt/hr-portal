@@ -1,7 +1,7 @@
 import {
-	Await,
-	createFileRoute,
-	type ErrorComponentProps,
+  Await,
+  createFileRoute,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { AuditEventsPanel } from "#/components/audit/audit-events-panel";
 import { PageHeader } from "#/components/layout/page-header";
@@ -12,85 +12,85 @@ import { useI18n } from "#/lib/i18n/locale-context";
 import { requireElevatedUser } from "#/lib/require-app-user";
 
 export const Route = createFileRoute("/_app/audit")({
-	beforeLoad: ({ context }) => {
-		requireElevatedUser(context.user);
-	},
-	loader: () => ({
-		eventsPromise: listAuditEventsFn({ data: { limit: 150 } }),
-	}),
-	staleTime: 15_000,
-	preloadStaleTime: 15_000,
-	errorComponent: AuditError,
-	component: AuditPage,
+  beforeLoad: ({ context }) => {
+    requireElevatedUser(context.user);
+  },
+  loader: () => ({
+    eventsPromise: listAuditEventsFn({ data: { limit: 150 } }),
+  }),
+  staleTime: 15_000,
+  preloadStaleTime: 15_000,
+  errorComponent: AuditError,
+  component: AuditPage,
 });
 
 function AuditHeader({ meta }: { meta?: string }) {
-	const { t } = useI18n();
-	return (
-		<PageHeader
-			eyebrow={t("audit.eyebrow")}
-			title={t("audit.title")}
-			lead={t("audit.lead")}
-			end={meta ? <p className="page-meta m-0">{meta}</p> : undefined}
-		/>
-	);
+  const { t } = useI18n();
+  return (
+    <PageHeader
+      eyebrow={t("audit.eyebrow")}
+      title={t("audit.title")}
+      lead={t("audit.lead")}
+      end={meta ? <p className="page-meta m-0">{meta}</p> : undefined}
+    />
+  );
 }
 
 function AuditBodySkeleton() {
-	const { t } = useI18n();
-	return (
-		<section className="surface-panel min-w-0 overflow-hidden" aria-busy="true">
-			<span className="sr-only">{t("audit.loading")}</span>
-			<div className="border-b border-border px-4 py-3.5 sm:px-5">
-				<div className="h-4 w-28 animate-pulse bg-muted" />
-			</div>
-			<ul className="divide-y divide-border">
-				{Array.from({ length: 8 }, (_, i) => (
-					<li
-						key={`audit-skel-${String(i)}`}
-						className="flex items-start justify-between gap-4 px-4 py-3.5 sm:px-5"
-					>
-						<div className="min-w-0 flex-1 space-y-2">
-							<div className="h-3.5 w-48 max-w-full animate-pulse bg-muted" />
-							<div className="h-3 w-64 max-w-full animate-pulse bg-muted" />
-						</div>
-						<div className="h-3 w-24 shrink-0 animate-pulse bg-muted" />
-					</li>
-				))}
-			</ul>
-		</section>
-	);
+  const { t } = useI18n();
+  return (
+    <section className="surface-panel min-w-0 overflow-hidden" aria-busy="true">
+      <span className="sr-only">{t("audit.loading")}</span>
+      <div className="border-b border-border px-4 py-3.5 sm:px-5">
+        <div className="h-4 w-28 animate-pulse bg-muted" />
+      </div>
+      <ul className="divide-y divide-border">
+        {Array.from({ length: 8 }, (_, i) => (
+          <li
+            key={`audit-skel-${String(i)}`}
+            className="flex items-start justify-between gap-4 px-4 py-3.5 sm:px-5"
+          >
+            <div className="min-w-0 flex-1 space-y-2">
+              <div className="h-3.5 w-48 max-w-full animate-pulse bg-muted" />
+              <div className="h-3 w-64 max-w-full animate-pulse bg-muted" />
+            </div>
+            <div className="h-3 w-24 shrink-0 animate-pulse bg-muted" />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }
 
 function AuditBody({ data }: { data: AuditEventsResult }) {
-	return <AuditEventsPanel events={data.events} />;
+  return <AuditEventsPanel events={data.events} />;
 }
 
 function AuditPage() {
-	const { eventsPromise } = Route.useLoaderData();
+  const { eventsPromise } = Route.useLoaderData();
 
-	return (
-		<>
-			<AuditHeader />
-			<Await promise={eventsPromise} fallback={<AuditBodySkeleton />}>
-				{(data) => <AuditBody data={data} />}
-			</Await>
-		</>
-	);
+  return (
+    <>
+      <AuditHeader />
+      <Await promise={eventsPromise} fallback={<AuditBodySkeleton />}>
+        {(data) => <AuditBody data={data} />}
+      </Await>
+    </>
+  );
 }
 
 function AuditError({ error, reset }: ErrorComponentProps) {
-	const { t } = useI18n();
-	const message = error instanceof Error ? error.message : t("error.generic");
-	return (
-		<>
-			<AuditHeader />
-			<div className="surface-panel flex min-h-64 flex-col items-center justify-center gap-3 p-6">
-				<p className="m-0 text-center text-sm text-destructive">{message}</p>
-				<Button type="button" variant="outline" onClick={reset}>
-					{t("audit.retry")}
-				</Button>
-			</div>
-		</>
-	);
+  const { t } = useI18n();
+  const message = error instanceof Error ? error.message : t("error.generic");
+  return (
+    <>
+      <AuditHeader />
+      <div className="surface-panel flex min-h-64 flex-col items-center justify-center gap-3 p-6">
+        <p className="m-0 text-center text-sm text-destructive">{message}</p>
+        <Button type="button" variant="outline" onClick={reset}>
+          {t("audit.retry")}
+        </Button>
+      </div>
+    </>
+  );
 }
