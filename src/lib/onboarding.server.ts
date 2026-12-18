@@ -62,7 +62,8 @@ function generatePassword(length = 16): string {
 	const all = lower + upper + digits + symbols;
 	const minLen = Math.max(length, 12);
 
-	const pick = (alphabet: string) => alphabet[randomInt(alphabet.length)] ?? "x";
+	const pick = (alphabet: string) =>
+		alphabet[randomInt(alphabet.length)] ?? "x";
 
 	const chars: string[] = [
 		pick(lower),
