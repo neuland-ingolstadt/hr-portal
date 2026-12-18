@@ -8,329 +8,329 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as AppRouteImport } from './routes/_app'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as NoAccessRouteImport } from './routes/no-access'
-import { Route as AppIndexRouteImport } from './routes/_app/index'
-import { Route as AppApplicationsRouteImport } from './routes/_app/applications'
-import { Route as AppAuditRouteImport } from './routes/_app/audit'
-import { Route as AppMembersRouteImport } from './routes/_app/members'
-import { Route as AppOffboardingRouteImport } from './routes/_app/offboarding'
-import { Route as AppOnboardingRouteImport } from './routes/_app/onboarding'
-import { Route as AppScannerRouteImport } from './routes/_app/scanner'
-import { Route as ApiHealthRouteImport } from './routes/api/health'
-import { Route as ApiAuthCallbackRouteImport } from './routes/api/auth/callback'
-import { Route as ApiAuthLoginRouteImport } from './routes/api/auth/login'
-import { Route as ApiAuthLogoutRouteImport } from './routes/api/auth/logout'
-import { Route as ApiAuthMockRouteImport } from './routes/api/auth/mock'
+import { Route as rootRouteImport } from "./routes/__root";
+import { Route as AppRouteImport } from "./routes/_app";
+import { Route as LoginRouteImport } from "./routes/login";
+import { Route as NoAccessRouteImport } from "./routes/no-access";
+import { Route as AppIndexRouteImport } from "./routes/_app/index";
+import { Route as AppApplicationsRouteImport } from "./routes/_app/applications";
+import { Route as AppAuditRouteImport } from "./routes/_app/audit";
+import { Route as AppMembersRouteImport } from "./routes/_app/members";
+import { Route as AppOffboardingRouteImport } from "./routes/_app/offboarding";
+import { Route as AppOnboardingRouteImport } from "./routes/_app/onboarding";
+import { Route as AppScannerRouteImport } from "./routes/_app/scanner";
+import { Route as ApiHealthRouteImport } from "./routes/api/health";
+import { Route as ApiAuthCallbackRouteImport } from "./routes/api/auth/callback";
+import { Route as ApiAuthLoginRouteImport } from "./routes/api/auth/login";
+import { Route as ApiAuthLogoutRouteImport } from "./routes/api/auth/logout";
+import { Route as ApiAuthMockRouteImport } from "./routes/api/auth/mock";
 
 const AppRoute = AppRouteImport.update({
-  id: '/_app',
+  id: "/_app",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+  id: "/login",
+  path: "/login",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const NoAccessRoute = NoAccessRouteImport.update({
-  id: '/no-access',
-  path: '/no-access',
+  id: "/no-access",
+  path: "/no-access",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AppIndexRoute = AppIndexRouteImport.update({
-  id: '/',
-  path: '/',
+  id: "/",
+  path: "/",
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const AppApplicationsRoute = AppApplicationsRouteImport.update({
-  id: '/applications',
-  path: '/applications',
+  id: "/applications",
+  path: "/applications",
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const AppAuditRoute = AppAuditRouteImport.update({
-  id: '/audit',
-  path: '/audit',
+  id: "/audit",
+  path: "/audit",
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const AppMembersRoute = AppMembersRouteImport.update({
-  id: '/members',
-  path: '/members',
+  id: "/members",
+  path: "/members",
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const AppOffboardingRoute = AppOffboardingRouteImport.update({
-  id: '/offboarding',
-  path: '/offboarding',
+  id: "/offboarding",
+  path: "/offboarding",
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const AppOnboardingRoute = AppOnboardingRouteImport.update({
-  id: '/onboarding',
-  path: '/onboarding',
+  id: "/onboarding",
+  path: "/onboarding",
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const AppScannerRoute = AppScannerRouteImport.update({
-  id: '/scanner',
-  path: '/scanner',
+  id: "/scanner",
+  path: "/scanner",
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const ApiHealthRoute = ApiHealthRouteImport.update({
-  id: '/api/health',
-  path: '/api/health',
+  id: "/api/health",
+  path: "/api/health",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ApiAuthCallbackRoute = ApiAuthCallbackRouteImport.update({
-  id: '/api/auth/callback',
-  path: '/api/auth/callback',
+  id: "/api/auth/callback",
+  path: "/api/auth/callback",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ApiAuthLoginRoute = ApiAuthLoginRouteImport.update({
-  id: '/api/auth/login',
-  path: '/api/auth/login',
+  id: "/api/auth/login",
+  path: "/api/auth/login",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
-  id: '/api/auth/logout',
-  path: '/api/auth/logout',
+  id: "/api/auth/logout",
+  path: "/api/auth/logout",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ApiAuthMockRoute = ApiAuthMockRouteImport.update({
-  id: '/api/auth/mock',
-  path: '/api/auth/mock',
+  id: "/api/auth/mock",
+  path: "/api/auth/mock",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 
 export interface FileRoutesByFullPath {
-  '/': typeof AppIndexRoute
-  '/login': typeof LoginRoute
-  '/no-access': typeof NoAccessRoute
-  '/applications': typeof AppApplicationsRoute
-  '/audit': typeof AppAuditRoute
-  '/members': typeof AppMembersRoute
-  '/offboarding': typeof AppOffboardingRoute
-  '/onboarding': typeof AppOnboardingRoute
-  '/scanner': typeof AppScannerRoute
-  '/api/health': typeof ApiHealthRoute
-  '/api/auth/callback': typeof ApiAuthCallbackRoute
-  '/api/auth/login': typeof ApiAuthLoginRoute
-  '/api/auth/logout': typeof ApiAuthLogoutRoute
-  '/api/auth/mock': typeof ApiAuthMockRoute
+  "/": typeof AppIndexRoute;
+  "/login": typeof LoginRoute;
+  "/no-access": typeof NoAccessRoute;
+  "/applications": typeof AppApplicationsRoute;
+  "/audit": typeof AppAuditRoute;
+  "/members": typeof AppMembersRoute;
+  "/offboarding": typeof AppOffboardingRoute;
+  "/onboarding": typeof AppOnboardingRoute;
+  "/scanner": typeof AppScannerRoute;
+  "/api/health": typeof ApiHealthRoute;
+  "/api/auth/callback": typeof ApiAuthCallbackRoute;
+  "/api/auth/login": typeof ApiAuthLoginRoute;
+  "/api/auth/logout": typeof ApiAuthLogoutRoute;
+  "/api/auth/mock": typeof ApiAuthMockRoute;
 }
 export interface FileRoutesByTo {
-  '/login': typeof LoginRoute
-  '/no-access': typeof NoAccessRoute
-  '/applications': typeof AppApplicationsRoute
-  '/audit': typeof AppAuditRoute
-  '/members': typeof AppMembersRoute
-  '/offboarding': typeof AppOffboardingRoute
-  '/onboarding': typeof AppOnboardingRoute
-  '/scanner': typeof AppScannerRoute
-  '/api/health': typeof ApiHealthRoute
-  '/': typeof AppIndexRoute
-  '/api/auth/callback': typeof ApiAuthCallbackRoute
-  '/api/auth/login': typeof ApiAuthLoginRoute
-  '/api/auth/logout': typeof ApiAuthLogoutRoute
-  '/api/auth/mock': typeof ApiAuthMockRoute
+  "/login": typeof LoginRoute;
+  "/no-access": typeof NoAccessRoute;
+  "/applications": typeof AppApplicationsRoute;
+  "/audit": typeof AppAuditRoute;
+  "/members": typeof AppMembersRoute;
+  "/offboarding": typeof AppOffboardingRoute;
+  "/onboarding": typeof AppOnboardingRoute;
+  "/scanner": typeof AppScannerRoute;
+  "/api/health": typeof ApiHealthRoute;
+  "/": typeof AppIndexRoute;
+  "/api/auth/callback": typeof ApiAuthCallbackRoute;
+  "/api/auth/login": typeof ApiAuthLoginRoute;
+  "/api/auth/logout": typeof ApiAuthLogoutRoute;
+  "/api/auth/mock": typeof ApiAuthMockRoute;
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport
-  '/_app': typeof AppRouteWithChildren
-  '/login': typeof LoginRoute
-  '/no-access': typeof NoAccessRoute
-  '/_app/applications': typeof AppApplicationsRoute
-  '/_app/audit': typeof AppAuditRoute
-  '/_app/members': typeof AppMembersRoute
-  '/_app/offboarding': typeof AppOffboardingRoute
-  '/_app/onboarding': typeof AppOnboardingRoute
-  '/_app/scanner': typeof AppScannerRoute
-  '/api/health': typeof ApiHealthRoute
-  '/_app/': typeof AppIndexRoute
-  '/api/auth/callback': typeof ApiAuthCallbackRoute
-  '/api/auth/login': typeof ApiAuthLoginRoute
-  '/api/auth/logout': typeof ApiAuthLogoutRoute
-  '/api/auth/mock': typeof ApiAuthMockRoute
+  __root__: typeof rootRouteImport;
+  "/_app": typeof AppRouteWithChildren;
+  "/login": typeof LoginRoute;
+  "/no-access": typeof NoAccessRoute;
+  "/_app/applications": typeof AppApplicationsRoute;
+  "/_app/audit": typeof AppAuditRoute;
+  "/_app/members": typeof AppMembersRoute;
+  "/_app/offboarding": typeof AppOffboardingRoute;
+  "/_app/onboarding": typeof AppOnboardingRoute;
+  "/_app/scanner": typeof AppScannerRoute;
+  "/api/health": typeof ApiHealthRoute;
+  "/_app/": typeof AppIndexRoute;
+  "/api/auth/callback": typeof ApiAuthCallbackRoute;
+  "/api/auth/login": typeof ApiAuthLoginRoute;
+  "/api/auth/logout": typeof ApiAuthLogoutRoute;
+  "/api/auth/mock": typeof ApiAuthMockRoute;
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
+  fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
-    | '/'
-    | '/login'
-    | '/no-access'
-    | '/applications'
-    | '/audit'
-    | '/members'
-    | '/offboarding'
-    | '/onboarding'
-    | '/scanner'
-    | '/api/health'
-    | '/api/auth/callback'
-    | '/api/auth/login'
-    | '/api/auth/logout'
-    | '/api/auth/mock'
-  fileRoutesByTo: FileRoutesByTo
+    | "/"
+    | "/login"
+    | "/no-access"
+    | "/applications"
+    | "/audit"
+    | "/members"
+    | "/offboarding"
+    | "/onboarding"
+    | "/scanner"
+    | "/api/health"
+    | "/api/auth/callback"
+    | "/api/auth/login"
+    | "/api/auth/logout"
+    | "/api/auth/mock";
+  fileRoutesByTo: FileRoutesByTo;
   to:
-    | '/login'
-    | '/no-access'
-    | '/applications'
-    | '/audit'
-    | '/members'
-    | '/offboarding'
-    | '/onboarding'
-    | '/scanner'
-    | '/api/health'
-    | '/'
-    | '/api/auth/callback'
-    | '/api/auth/login'
-    | '/api/auth/logout'
-    | '/api/auth/mock'
+    | "/login"
+    | "/no-access"
+    | "/applications"
+    | "/audit"
+    | "/members"
+    | "/offboarding"
+    | "/onboarding"
+    | "/scanner"
+    | "/api/health"
+    | "/"
+    | "/api/auth/callback"
+    | "/api/auth/login"
+    | "/api/auth/logout"
+    | "/api/auth/mock";
   id:
-    | '__root__'
-    | '/_app'
-    | '/login'
-    | '/no-access'
-    | '/_app/applications'
-    | '/_app/audit'
-    | '/_app/members'
-    | '/_app/offboarding'
-    | '/_app/onboarding'
-    | '/_app/scanner'
-    | '/api/health'
-    | '/_app/'
-    | '/api/auth/callback'
-    | '/api/auth/login'
-    | '/api/auth/logout'
-    | '/api/auth/mock'
-  fileRoutesById: FileRoutesById
+    | "__root__"
+    | "/_app"
+    | "/login"
+    | "/no-access"
+    | "/_app/applications"
+    | "/_app/audit"
+    | "/_app/members"
+    | "/_app/offboarding"
+    | "/_app/onboarding"
+    | "/_app/scanner"
+    | "/api/health"
+    | "/_app/"
+    | "/api/auth/callback"
+    | "/api/auth/login"
+    | "/api/auth/logout"
+    | "/api/auth/mock";
+  fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
-  AppRoute: typeof AppRouteWithChildren
-  LoginRoute: typeof LoginRoute
-  NoAccessRoute: typeof NoAccessRoute
-  ApiHealthRoute: typeof ApiHealthRoute
-  ApiAuthCallbackRoute: typeof ApiAuthCallbackRoute
-  ApiAuthLoginRoute: typeof ApiAuthLoginRoute
-  ApiAuthLogoutRoute: typeof ApiAuthLogoutRoute
-  ApiAuthMockRoute: typeof ApiAuthMockRoute
+  AppRoute: typeof AppRouteWithChildren;
+  LoginRoute: typeof LoginRoute;
+  NoAccessRoute: typeof NoAccessRoute;
+  ApiHealthRoute: typeof ApiHealthRoute;
+  ApiAuthCallbackRoute: typeof ApiAuthCallbackRoute;
+  ApiAuthLoginRoute: typeof ApiAuthLoginRoute;
+  ApiAuthLogoutRoute: typeof ApiAuthLogoutRoute;
+  ApiAuthMockRoute: typeof ApiAuthMockRoute;
 }
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface FileRoutesByPath {
-    '/_app': {
-      id: '/_app'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AppRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/no-access': {
-      id: '/no-access'
-      path: '/no-access'
-      fullPath: '/no-access'
-      preLoaderRoute: typeof NoAccessRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_app/': {
-      id: '/_app/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof AppIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/applications': {
-      id: '/_app/applications'
-      path: '/applications'
-      fullPath: '/applications'
-      preLoaderRoute: typeof AppApplicationsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/audit': {
-      id: '/_app/audit'
-      path: '/audit'
-      fullPath: '/audit'
-      preLoaderRoute: typeof AppAuditRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/members': {
-      id: '/_app/members'
-      path: '/members'
-      fullPath: '/members'
-      preLoaderRoute: typeof AppMembersRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/offboarding': {
-      id: '/_app/offboarding'
-      path: '/offboarding'
-      fullPath: '/offboarding'
-      preLoaderRoute: typeof AppOffboardingRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/onboarding': {
-      id: '/_app/onboarding'
-      path: '/onboarding'
-      fullPath: '/onboarding'
-      preLoaderRoute: typeof AppOnboardingRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/scanner': {
-      id: '/_app/scanner'
-      path: '/scanner'
-      fullPath: '/scanner'
-      preLoaderRoute: typeof AppScannerRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/api/health': {
-      id: '/api/health'
-      path: '/api/health'
-      fullPath: '/api/health'
-      preLoaderRoute: typeof ApiHealthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/auth/callback': {
-      id: '/api/auth/callback'
-      path: '/api/auth/callback'
-      fullPath: '/api/auth/callback'
-      preLoaderRoute: typeof ApiAuthCallbackRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/auth/login': {
-      id: '/api/auth/login'
-      path: '/api/auth/login'
-      fullPath: '/api/auth/login'
-      preLoaderRoute: typeof ApiAuthLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/auth/logout': {
-      id: '/api/auth/logout'
-      path: '/api/auth/logout'
-      fullPath: '/api/auth/logout'
-      preLoaderRoute: typeof ApiAuthLogoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/auth/mock': {
-      id: '/api/auth/mock'
-      path: '/api/auth/mock'
-      fullPath: '/api/auth/mock'
-      preLoaderRoute: typeof ApiAuthMockRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+    "/_app": {
+      id: "/_app";
+      path: "";
+      fullPath: "/";
+      preLoaderRoute: typeof AppRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/login": {
+      id: "/login";
+      path: "/login";
+      fullPath: "/login";
+      preLoaderRoute: typeof LoginRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/no-access": {
+      id: "/no-access";
+      path: "/no-access";
+      fullPath: "/no-access";
+      preLoaderRoute: typeof NoAccessRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/_app/": {
+      id: "/_app/";
+      path: "/";
+      fullPath: "/";
+      preLoaderRoute: typeof AppIndexRouteImport;
+      parentRoute: typeof AppRoute;
+    };
+    "/_app/applications": {
+      id: "/_app/applications";
+      path: "/applications";
+      fullPath: "/applications";
+      preLoaderRoute: typeof AppApplicationsRouteImport;
+      parentRoute: typeof AppRoute;
+    };
+    "/_app/audit": {
+      id: "/_app/audit";
+      path: "/audit";
+      fullPath: "/audit";
+      preLoaderRoute: typeof AppAuditRouteImport;
+      parentRoute: typeof AppRoute;
+    };
+    "/_app/members": {
+      id: "/_app/members";
+      path: "/members";
+      fullPath: "/members";
+      preLoaderRoute: typeof AppMembersRouteImport;
+      parentRoute: typeof AppRoute;
+    };
+    "/_app/offboarding": {
+      id: "/_app/offboarding";
+      path: "/offboarding";
+      fullPath: "/offboarding";
+      preLoaderRoute: typeof AppOffboardingRouteImport;
+      parentRoute: typeof AppRoute;
+    };
+    "/_app/onboarding": {
+      id: "/_app/onboarding";
+      path: "/onboarding";
+      fullPath: "/onboarding";
+      preLoaderRoute: typeof AppOnboardingRouteImport;
+      parentRoute: typeof AppRoute;
+    };
+    "/_app/scanner": {
+      id: "/_app/scanner";
+      path: "/scanner";
+      fullPath: "/scanner";
+      preLoaderRoute: typeof AppScannerRouteImport;
+      parentRoute: typeof AppRoute;
+    };
+    "/api/health": {
+      id: "/api/health";
+      path: "/api/health";
+      fullPath: "/api/health";
+      preLoaderRoute: typeof ApiHealthRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/api/auth/callback": {
+      id: "/api/auth/callback";
+      path: "/api/auth/callback";
+      fullPath: "/api/auth/callback";
+      preLoaderRoute: typeof ApiAuthCallbackRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/api/auth/login": {
+      id: "/api/auth/login";
+      path: "/api/auth/login";
+      fullPath: "/api/auth/login";
+      preLoaderRoute: typeof ApiAuthLoginRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/api/auth/logout": {
+      id: "/api/auth/logout";
+      path: "/api/auth/logout";
+      fullPath: "/api/auth/logout";
+      preLoaderRoute: typeof ApiAuthLogoutRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/api/auth/mock": {
+      id: "/api/auth/mock";
+      path: "/api/auth/mock";
+      fullPath: "/api/auth/mock";
+      preLoaderRoute: typeof ApiAuthMockRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
   }
 }
 
 interface AppRouteChildren {
-  AppApplicationsRoute: typeof AppApplicationsRoute
-  AppAuditRoute: typeof AppAuditRoute
-  AppMembersRoute: typeof AppMembersRoute
-  AppOffboardingRoute: typeof AppOffboardingRoute
-  AppOnboardingRoute: typeof AppOnboardingRoute
-  AppScannerRoute: typeof AppScannerRoute
-  AppIndexRoute: typeof AppIndexRoute
+  AppApplicationsRoute: typeof AppApplicationsRoute;
+  AppAuditRoute: typeof AppAuditRoute;
+  AppMembersRoute: typeof AppMembersRoute;
+  AppOffboardingRoute: typeof AppOffboardingRoute;
+  AppOnboardingRoute: typeof AppOnboardingRoute;
+  AppScannerRoute: typeof AppScannerRoute;
+  AppIndexRoute: typeof AppIndexRoute;
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -341,9 +341,9 @@ const AppRouteChildren: AppRouteChildren = {
   AppOnboardingRoute: AppOnboardingRoute,
   AppScannerRoute: AppScannerRoute,
   AppIndexRoute: AppIndexRoute,
-}
+};
 
-const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren);
 
 const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
@@ -354,16 +354,16 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAuthLoginRoute: ApiAuthLoginRoute,
   ApiAuthLogoutRoute: ApiAuthLogoutRoute,
   ApiAuthMockRoute: ApiAuthMockRoute,
-}
+};
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>()
+  ._addFileTypes<FileRouteTypes>();
 
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
+import type { getRouter } from "./router.tsx";
+import type { createStart } from "@tanstack/react-start";
+declare module "@tanstack/react-start" {
   interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
+    ssr: true;
+    router: Awaited<ReturnType<typeof getRouter>>;
   }
 }
