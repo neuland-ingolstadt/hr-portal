@@ -62,6 +62,6 @@
     "oxc-transform-react": "0.163.0",
     "react-email": "6.11.20",
     "typescript": "7.0.2",
-    "vite": "8.4.3"
+    "vite": "8.4.4"
   }
 }
