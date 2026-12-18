@@ -9,9 +9,7 @@ export const MEMBERSHIP_REVOKED_AT_ATTR = "membershipRevokedAt" as const;
  * Why a directory account appears on the offboarding list.
  */
 export type OffboardingReason =
-	| "membership_revoked"
-	| "not_in_easyverein"
-	| "left_easyverein";
+	"membership_revoked" | "not_in_easyverein" | "left_easyverein";
 
 export const OFFBOARDING_REASONS: OffboardingReason[] = [
 	"membership_revoked",
