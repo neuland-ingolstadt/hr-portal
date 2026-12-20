@@ -1,6 +1,6 @@
 import { getRouteApi, Link, useRouterState } from "@tanstack/react-router";
 import { LogOut, PanelLeftClose, PanelLeftOpen } from "lucide-react";
-import { NeulandPalm } from "#/components/brand/neuland-palm";
+import { AppBrand } from "#/components/brand/app-brand";
 import { KeyboardShortcutsHelpButton } from "#/components/layout/keyboard-shortcuts";
 import { LanguageToggle } from "#/components/layout/language-toggle";
 import {
@@ -134,22 +134,9 @@ export function AppSidebar({
 							"flex min-w-0 flex-1 items-center no-underline",
 							collapsed ? "justify-center" : "gap-3 px-1",
 						)}
-						aria-label={collapsed ? "Neuland HR" : undefined}
+						aria-label="Neuland HR"
 					>
-						<NeulandPalm className="h-7 w-auto shrink-0 text-foreground" />
-						{collapsed ? null : (
-							<div
-								data-sidebar-label
-								className="min-w-0 font-mono leading-tight"
-							>
-								<span className="block truncate text-sm font-semibold tracking-wide">
-									Neuland
-								</span>
-								<span className="block text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-									HR
-								</span>
-							</div>
-						)}
+						<AppBrand collapsed={collapsed} />
 					</Link>
 				</Tooltip>
 				{canCollapse ? (

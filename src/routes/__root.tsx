@@ -33,7 +33,7 @@ export const Route = createRootRoute({
 			},
 			{
 				name: "theme-color",
-				content: "#020302",
+				content: "#000000",
 				media: "(prefers-color-scheme: dark)",
 			},
 			{

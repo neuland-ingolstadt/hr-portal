@@ -10,7 +10,8 @@
 
 /*
   Light UI greens stay muted (Connect-readable).
-  Dark primary matches Figma digital brand #23FF88 for accents / text-primary.
+  Dark primary matches the redesigned CI brand #23FF88.
+  Ambient page colors and glow follow neuland-website / Connect.
 */
 
 @theme {
@@ -87,7 +88,9 @@
 
   --ambient-background: #f5f8f5;
   --ambient-grid-line: rgba(13, 50, 36, 0.045);
-  --ambient-glow: rgba(25, 141, 94, 0.035);
+  --ambient-glow: rgba(35, 255, 136, 0.18);
+  --backdrop-glow-a: rgba(35, 255, 136, 0.28);
+  --backdrop-glow-b: rgba(35, 255, 136, 0.16);
 }
 
 :root[data-theme="light"] {
@@ -98,60 +101,64 @@
   :root:not([data-theme]) {
     color-scheme: dark;
 
-    --background: 0 0% 3%;
-    --foreground: 0 0% 96%;
-    --card: 0 0% 5%;
-    --card-foreground: 0 0% 96%;
-    --popover: 0 0% 5%;
-    --popover-foreground: 0 0% 96%;
-    --muted: 0 0% 9%;
-    --muted-foreground: 0 0% 65%;
-    --border: 0 0% 14%;
-    --input: 0 0% 14%;
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 1%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 1%;
+    --popover-foreground: 0 0% 100%;
+    --muted: 150 9% 12%;
+    --muted-foreground: 150 9% 70%;
+    --border: 150 7% 20%;
+    --input: 150 7% 20%;
     /* #23FF88 */
-    --ring: 148 100% 57%;
-    --primary: 148 100% 57%;
+    --ring: 149 100% 57%;
+    --primary: 149 100% 57%;
     --primary-foreground: 0 0% 0%;
-    --secondary: 0 0% 9%;
-    --secondary-foreground: 0 0% 96%;
-    --accent: 0 0% 9%;
-    --accent-foreground: 0 0% 96%;
+    --secondary: 150 9% 12%;
+    --secondary-foreground: 0 0% 100%;
+    --accent: 150 9% 12%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 70% 45%;
     --destructive-foreground: 0 0% 98%;
 
-    --ambient-background: #050505;
-    --ambient-grid-line: rgba(255, 255, 255, 0.035);
-    --ambient-glow: rgba(35, 255, 136, 0.035);
+    --ambient-background: #000000;
+    --ambient-grid-line: rgba(255, 255, 255, 0.03);
+    --ambient-glow: rgba(35, 255, 136, 0.14);
+    --backdrop-glow-a: rgba(35, 255, 136, 0.16);
+    --backdrop-glow-b: rgba(35, 255, 136, 0.1);
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --background: 0 0% 3%;
-  --foreground: 0 0% 96%;
-  --card: 0 0% 5%;
-  --card-foreground: 0 0% 96%;
-  --popover: 0 0% 5%;
-  --popover-foreground: 0 0% 96%;
-  --muted: 0 0% 9%;
-  --muted-foreground: 0 0% 65%;
-  --border: 0 0% 14%;
-  --input: 0 0% 14%;
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
+  --card: 0 0% 1%;
+  --card-foreground: 0 0% 100%;
+  --popover: 0 0% 1%;
+  --popover-foreground: 0 0% 100%;
+  --muted: 150 9% 12%;
+  --muted-foreground: 150 9% 70%;
+  --border: 150 7% 20%;
+  --input: 150 7% 20%;
   /* #23FF88 */
-  --ring: 148 100% 57%;
-  --primary: 148 100% 57%;
+  --ring: 149 100% 57%;
+  --primary: 149 100% 57%;
   --primary-foreground: 0 0% 0%;
-  --secondary: 0 0% 9%;
-  --secondary-foreground: 0 0% 96%;
-  --accent: 0 0% 9%;
-  --accent-foreground: 0 0% 96%;
+  --secondary: 150 9% 12%;
+  --secondary-foreground: 0 0% 100%;
+  --accent: 150 9% 12%;
+  --accent-foreground: 0 0% 100%;
   --destructive: 0 70% 45%;
   --destructive-foreground: 0 0% 98%;
 
-  --ambient-background: #050505;
-  --ambient-grid-line: rgba(255, 255, 255, 0.035);
-  --ambient-glow: rgba(35, 255, 136, 0.035);
+  --ambient-background: #000000;
+  --ambient-grid-line: rgba(255, 255, 255, 0.03);
+  --ambient-glow: rgba(35, 255, 136, 0.14);
+  --backdrop-glow-a: rgba(35, 255, 136, 0.16);
+  --backdrop-glow-b: rgba(35, 255, 136, 0.1);
 }
 
 /* Theme toggle transitions (Connect) */
@@ -270,11 +277,22 @@ html[data-sidebar-collapsed] .app-sidebar nav a {
 }
 
 .neuland-glow {
-  background: radial-gradient(
-    ellipse 70% 40% at 50% -10%,
-    var(--ambient-glow),
-    transparent 65%
-  );
+  background:
+    radial-gradient(
+      ellipse 60% 70% at 100% 0%,
+      var(--backdrop-glow-a),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 45% at 0% 0%,
+      var(--backdrop-glow-b),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 70% 40% at 50% -10%,
+      var(--ambient-glow),
+      transparent 65%
+    );
 }
 
 .panel {
