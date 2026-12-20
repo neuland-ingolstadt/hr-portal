@@ -1,5 +1,6 @@
 import { Menu } from "lucide-react";
 import { type ReactNode, useCallback, useEffect, useState } from "react";
+import { AppBrand } from "#/components/brand/app-brand";
 import { AppSidebar } from "#/components/layout/app-sidebar";
 import { HelpSheet, HelpTriggerButton } from "#/components/layout/help-sheet";
 import {
@@ -90,8 +91,8 @@ export function AppShell({ children, mainClassName }: AppShellProps) {
 					>
 						<Menu aria-hidden />
 					</Button>
-					<span className="min-w-0 flex-1 font-mono text-sm font-semibold tracking-wide">
-						Neuland HR
+					<span className="min-w-0 flex-1">
+						<AppBrand />
 					</span>
 					<HelpTriggerButton className="shrink-0" />
 				</header>

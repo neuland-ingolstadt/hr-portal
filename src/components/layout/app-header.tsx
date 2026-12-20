@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { LogOut } from "lucide-react";
-import { NeulandPalm } from "#/components/brand/neuland-palm";
+import { AppBrand } from "#/components/brand/app-brand";
 import { LanguageToggle } from "#/components/layout/language-toggle";
 import { ThemeToggle } from "#/components/layout/theme-toggle";
 import { Button } from "#/components/ui/button";
@@ -20,33 +20,22 @@ export function AppHeader({
 }: AppHeaderProps) {
 	const { t } = useI18n();
 
-	const logo = (
-		<>
-			<NeulandPalm className="h-9 w-auto text-foreground" />
-			<div className="font-mono leading-tight">
-				<span className="block text-sm font-semibold tracking-wide text-foreground">
-					Neuland
-				</span>
-				<span className="block text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-					HR
-				</span>
-			</div>
-		</>
-	);
+	const logo = <AppBrand hideProductOnMobile logoClassName="h-8 sm:h-9" />;
 
 	return (
-		<header className="sticky top-0 z-50 w-full min-w-0 border-b border-border bg-card">
+		<header className="sticky top-0 z-50 w-full min-w-0 border-b border-border bg-[var(--ambient-background)]">
 			<div className="page-gutter mx-auto flex h-16 w-full min-w-0 max-w-6xl items-center justify-between gap-4">
 				<div className="flex min-w-0 items-center gap-3">
 					{showHomeLink ? (
 						<Link
 							to={ROUTES.HOME}
-							className="group flex shrink-0 items-center gap-3 no-underline"
+							className="group flex shrink-0 items-center no-underline"
+							aria-label="Neuland HR"
 						>
 							{logo}
 						</Link>
 					) : (
-						<div className="group flex shrink-0 items-center gap-3">{logo}</div>
+						<div className="group flex shrink-0 items-center">{logo}</div>
 					)}
 				</div>
 

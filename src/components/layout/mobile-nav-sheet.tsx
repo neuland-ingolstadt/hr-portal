@@ -1,6 +1,6 @@
 import { getRouteApi, Link, useRouterState } from "@tanstack/react-router";
 import { LogOut } from "lucide-react";
-import { NeulandPalm } from "#/components/brand/neuland-palm";
+import { AppBrand } from "#/components/brand/app-brand";
 import { LanguageToggle } from "#/components/layout/language-toggle";
 import {
 	bottomNavItems,
@@ -105,9 +105,9 @@ export function MobileNavSheet({ open, onOpenChange }: MobileNavSheetProps) {
 				<div aria-hidden className="mx-auto mt-3 h-1 w-10 shrink-0 bg-border" />
 				<SheetHeader className="border-b border-border px-4 py-4 pr-12">
 					<div className="flex items-center gap-3">
-						<NeulandPalm className="h-7 w-auto shrink-0 text-foreground" />
+						<AppBrand />
 						<div className="min-w-0">
-							<SheetTitle>Neuland HR</SheetTitle>
+							<SheetTitle className="sr-only">Neuland HR</SheetTitle>
 							<SheetDescription className="sr-only">
 								{t("nav.section")}
 							</SheetDescription>
